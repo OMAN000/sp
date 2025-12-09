@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ActiveZone - سلة التسوق التفاعلية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="site-wrapper">
+        <header class="main-header">
+            <div class="logo">
+                <img src="activezone-logo.jpg" alt="ActiveZone Logo" class="header-logo">
+            </div>
+            <nav class="nav-bar">
+                <a href="index.html" class="nav-link">الصفحة الرئيسية</a>
+                <a href="about.html" class="nav-link">من نحن ؟</a>
+                <a href="sections.html" class="nav-link">أقسام المتجر</a>
+                <a href="contact.html" class="nav-link">تواصل معنا</a>
+                <a href="cart.html" class="nav-link cart-icon active">🛒 السلة</a>
+            </nav>
+        </header>
+
+        <main class="main-content-cart">
+            <h1 class="section-title">🛒 سلة التسوق</h1>
+            
+            <div class="cart-layout">
+                
+                <div class="cart-items-list" id="cart-items-container">
+                    </div>
+                
+                <div class="cart-summary">
+                    <h2>ملخص الطلب</h2>
+                    <div class="summary-line">
+                        <span>المجموع الفرعي:</span>
+                        <span id="subtotal-amount">0 ريال</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>تكلفة الشحن:</span>
+                        <span id="shipping-fee">50 ريال</span>
+                    </div>
+                    <div class="summary-line total-line">
+                        <span>**الإجمالي الكلي:**</span>
+                        <span id="total-amount">**50 ريال**</span>
+                    </div>
+                    
+                    <button class="checkout-button">إتمام عملية الشراء</button>
+                    <a href="sections.html" class="continue-shopping">← متابعة التسوق</a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2025 جميع الحقوق محفوظة لـ Active Zone</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', initializeCart);
+
+        const SHIPPING_FEE = 50;
+        const cartContainer = document.getElementById('cart-items-container');
+        const subtotalAmountEl = document.getElementById('subtotal-amount');
+        const shippingFeeEl = document.getElementById('shipping-fee');
+        const totalAmountEl = document.getElementById('total-amount');
+        
+        // عرض رسالة فارغة عند التحميل
+        shippingFeeEl.textContent = `${SHIPPING_FEE.toLocaleString('ar-SA')} ريال`;
+        totalAmountEl.textContent = `${SHIPPING_FEE.toLocaleString('ar-SA')} ريال`;
+
+
+        function initializeCart() {
+            renderCart();
+            updateSummary();
+        }
+
+        /**
+         * قراءة السلة من الذاكرة المحلية وعرضها
+         */
+        function renderCart() {
+            let cart = JSON.parse(localStorage.getItem('activezoneCart')) || [];
+            cartContainer.innerHTML = ''; 
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<div class="empty-cart-message">سلة التسوق فارغة حالياً. <a href="sections.html">ابدأ التسوق!</a></div>';
+                return;
+            }
+
+            cart.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.classList.add('cart-item');
+                itemElement.setAttribute('data-product-id', item.id);
+                
+                const subtotal = item.price * item.quantity;
+
+                itemElement.innerHTML = `
+                    <div class="item-image-placeholder">صورة ${item.name}</div>
+                    <div class="item-details">
+                        <h3>${item.name}</h3>
+                        <p>السعر: <span class="item-price">${item.price.toLocaleString('ar-SA')}</span> ريال</p>
+                    </div>
+                    <div class="item-quantity">
+                        <label for="qty-${item.id}">الكمية:</label>
+                        <input type="number" id="qty-${item.id}" value="${item.quantity}" min="1" class="qty-input" 
+                            onchange="handleQuantityChange(this, '${item.id}')">
+                    </div>
+                    <div class="item-subtotal">
+                        <span class="subtotal-amount">${subtotal.toLocaleString('ar-SA')}</span> ريال
+                    </div>
+                    <button class="remove-item" onclick="removeItem('${item.id}')">حذف</button>
+                `;
+                cartContainer.appendChild(itemElement);
+            });
+        }
+        
+        /**
+         * تحديث الكمية في الذاكرة المحلية وإعادة الحساب
+         */
+        function handleQuantityChange(input, productId) {
+            const newQuantity = parseInt(input.value);
+            let cart = JSON.parse(localStorage.getItem('activezoneCart'));
+            
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex > -1) {
+                if (newQuantity >= 1) {
+                    cart[itemIndex].quantity = newQuantity;
+                } else {
+                    input.value = 1; 
+                }
+                localStorage.setItem('activezoneCart', JSON.stringify(cart));
+                
+                // إعادة عرض السلة وتحديث الملخص
+                renderCart();
+                updateSummary();
+            }
+        }
+
+        /**
+         * دالة لحذف منتج من الذاكرة المحلية
+         */
+        function removeItem(productId) {
+            let cart = JSON.parse(localStorage.getItem('activezoneCart'));
+            
+            // تصفية السلة لإزالة المنتج المطابق
+            const updatedCart = cart.filter(item => item.id !== productId);
+            
+            localStorage.setItem('activezoneCart', JSON.stringify(updatedCart));
+            
+            // إعادة عرض السلة وتحديث الملخص
+            renderCart();
+            updateSummary();
+        }
+
+        /**
+         * دالة لحساب وتحديث ملخص الطلب
+         */
+        function updateSummary() {
+            let cart = JSON.parse(localStorage.getItem('activezoneCart')) || [];
+            let totalSubtotal = 0;
+
+            cart.forEach(item => {
+                totalSubtotal += item.price * item.quantity;
+            });
+
+            const totalAmount = totalSubtotal + SHIPPING_FEE;
+            
+            subtotalAmountEl.textContent = `${totalSubtotal.toLocaleString('ar-SA')} ريال`;
+            shippingFeeEl.textContent = `${SHIPPING_FEE.toLocaleString('ar-SA')} ريال`;
+            totalAmountEl.textContent = `${totalAmount.toLocaleString('ar-SA')} ريال`;
+        }
+    </script>
+</body>
+</html>

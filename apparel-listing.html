@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ActiveZone - ملابس وإكسسوارات رياضية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="site-wrapper">
+        <header class="main-header">
+            <div class="logo">
+                <img src="activezone-logo.jpg" alt="ActiveZone Logo" class="header-logo">
+            </div>
+            <nav class="nav-bar">
+                <a href="index.html" class="nav-link">الصفحة الرئيسية</a>
+                <a href="about.html" class="nav-link">من نحن ؟</a>
+                <a href="sections.html" class="nav-link active">أقسام المتجر</a>
+                <a href="contact.html" class="nav-link">تواصل معنا</a>
+                <a href="cart.html" class="nav-link cart-icon">🛒 السلة</a>
+            </nav>
+        </header>
+
+        <main class="main-content-listing">
+            <a href="sections.html" class="back-link-top">&rarr; رجوع إلى الأقسام</a>
+            
+            <div class="listing-header">
+                <h1>ملابس وإكسسوارات رياضية 👕</h1>
+                <p>تشكيلة واسعة من الملابس المريحة والأنيقة لكل تمرين.</p>
+            </div>
+            
+            <div class="products-grid">
+                
+                <div class="product-card">
+                    <a href="product-details.html" class="product-link">
+                        <img src="images/tshirt.jpg" alt="تيشيرت رياضي بخاصية التجفيف" class="product-thumb-image">
+                    </a>
+                    <h3 class="product-title">تيشيرت رياضي بخاصية التجفيف</h3>
+                    <span class="product-price">120 ريال</span>
+                    <button class="add-to-cart" 
+                        onclick="addToCartFromListing('A101', 'تيشيرت رياضي بخاصية التجفيف', 120)">
+                        أضف إلى السلة
+                    </button>
+                </div>
+
+                <div class="product-card">
+                    <a href="product-details.html" class="product-link">
+                        <img src="images/leggings.jpg" alt="بنطال رياضي (ليقنز) مضغوط" class="product-thumb-image">
+                    </a>
+                    <h3 class="product-title">بنطال رياضي (ليقنز) مضغوط</h3>
+                    <span class="product-price">180 ريال</span>
+                    <button class="add-to-cart" 
+                        onclick="addToCartFromListing('A102', 'بنطال رياضي (ليقنز) مضغوط', 180)">
+                        أضف إلى السلة
+                    </button>
+                </div>
+
+                <div class="product-card">
+                    <a href="product-details.html" class="product-link">
+                        <img src="images/running-shoes.jpg" alt="حذاء جري خفيف الوزن" class="product-thumb-image">
+                    </a>
+                    <h3 class="product-title">حذاء جري خفيف الوزن</h3>
+                    <span class="product-price">350 ريال</span>
+                    <button class="add-to-cart" 
+                        onclick="addToCartFromListing('A103', 'حذاء جري خفيف الوزن', 350)">
+                        أضف إلى السلة
+                    </button>
+                </div>
+                
+                <div class="product-card">
+                    <a href="product-details.html" class="product-link">
+                        <img src="images/gloves.jpg" alt="قفازات رفع الأثقال" class="product-thumb-image">
+                    </a>
+                    <h3 class="product-title">قفازات رفع الأثقال (مقابض جلدية)</h3>
+                    <span class="product-price">95 ريال</span>
+                    <button class="add-to-cart" 
+                        onclick="addToCartFromListing('A104', 'قفازات رفع الأثقال', 95)">
+                        أضف إلى السلة
+                    </button>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2025 جميع الحقوق محفوظة لـ Active Zone</p>
+        </footer>
+    </div>
+    
+    <script>
+        /**
+         * دالة موحدة لإضافة المنتج إلى السلة من أي صفحة عرض.
+         * تفترض كمية 1 وتحفظ في الذاكرة المحلية (localStorage).
+         */
+        function addToCartFromListing(productId, productName, productPrice) {
+            const quantity = 1; 
+            
+            // 1. جلب السلة الموجودة من الذاكرة المحلية
+            let cart = JSON.parse(localStorage.getItem('activezoneCart')) || [];
+            
+            // 2. البحث إذا كان المنتج موجوداً بالفعل في السلة
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+
+            if (existingItemIndex > -1) {
+                // إذا كان موجوداً، قم بزيادة الكمية فقط
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                // إذا كان جديداً، قم بإضافته
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    quantity: quantity
+                });
+            }
+
+            // 3. حفظ السلة المحدثة في الذاكرة المحلية
+            localStorage.setItem('activezoneCart', JSON.stringify(cart));
+            
+            alert(`تم إضافة ${productName} إلى السلة.`);
+            // *تنبيه:* إذا أردت الانتقال للسلة تلقائيًا، قم بإزالة علامة التعليق من السطر التالي:
+            // window.location.href = 'cart.html'; 
+        }
+    </script>
+</body>
+</html>

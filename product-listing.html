@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ActiveZone - معدات رياضية منزلية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="site-wrapper">
+        <header class="main-header">
+            <div class="logo">
+                <img src="activezone-logo.jpg" alt="ActiveZone Logo" class="header-logo">
+            </div>
+            <nav class="nav-bar">
+                <a href="index.html" class="nav-link">الصفحة الرئيسية</a>
+                <a href="about.html" class="nav-link">من نحن ؟</a>
+                <a href="sections.html" class="nav-link active">أقسام المتجر</a>
+                <a href="contact.html" class="nav-link">تواصل معنا</a>
+                <a href="cart.html" class="nav-link cart-icon">🛒 السلة</a>
+            </nav>
+        </header>
+
+        <main class="main-content-listing">
+            <a href="sections.html" class="back-link-top">&rarr; رجوع إلى الأقسام</a>
+            
+            <div class="listing-header">
+                <h1>معدات رياضية منزلية 🏋️</h1>
+                <p>كل ما تحتاجه لتدريب فعال ومريح في المنزل.</p>
+            </div>
+            
+            <div class="products-grid">
+                
+                <div class="product-card">
+                    <a href="product-details.html" class="product-link">
+                        <img src="images/treadmill.jpg" alt="سير رياضي قابل للطي" class="product-thumb-image">
+                    </a>
+                    <h3 class="product-title">سير رياضي قابل للطي</h3>
+                    <span class="product-price">1250 ريال</span>
+                    <button class="add-to-cart" 
+                        onclick="addToCartFromListing('Z100', 'سير رياضي قابل للطي', 1250)">
+                        أضف إلى السلة
+                    </button>
+                </div>
+
+                <div class="product-card">
+                    <a href="product-details.html" class="product-link">
+                        <img src="images/dumbbells.jpg" alt="مجموعة أثقال قابلة للتعديل" class="product-thumb-image">
+                    </a>
+                    <h3 class="product-title">مجموعة أثقال قابلة للتعديل</h3>
+                    <span class="product-price">480 ريال</span>
+                    <button class="add-to-cart" 
+                        onclick="addToCartFromListing('W480', 'مجموعة أثقال قابلة للتعديل', 480)">
+                        أضف إلى السلة
+                    </button>
+                </div>
+
+                <div class="product-card">
+                    <a href="product-details.html" class="product-link">
+                        <img src="images/resistance-band.jpg" alt="مجموعة حبال مقاومة كاملة" class="product-thumb-image">
+                    </a>
+                    <h3 class="product-title">مجموعة حبال مقاومة كاملة</h3>
+                    <span class="product-price">199 ريال</span>
+                    <button class="add-to-cart" 
+                        onclick="addToCartFromListing('R199', 'مجموعة حبال مقاومة كاملة', 199)">
+                        أضف إلى السلة
+                    </button>
+                </div>
+                
+                <div class="product-card">
+                    <a href="product-details.html" class="product-link">
+                        <img src="images/yoga-mat.jpg" alt="بساط يوجا احترافي" class="product-thumb-image">
+                    </a>
+                    <h3 class="product-title">بساط يوجا احترافي (10 مم)</h3>
+                    <span class="product-price">110 ريال</span>
+                    <button class="add-to-cart" 
+                        onclick="addToCartFromListing('Y110', 'بساط يوجا احترافي', 110)">
+                        أضف إلى السلة
+                    </button>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2025 جميع الحقوق محفوظة لـ Active Zone</p>
+        </footer>
+    </div>
+    
+    <script>
+        function addToCartFromListing(productId, productName, productPrice) {
+            const quantity = 1; // عند الإضافة من القائمة، نفترض أن الكمية هي 1
+
+            let cart = JSON.parse(localStorage.getItem('activezoneCart')) || [];
+            const existingItemIndex = cart.findIndex(item => item.id === productId);
+
+            if (existingItemIndex > -1) {
+                // إذا كان المنتج موجوداً، قم بزيادة الكمية فقط
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                // إذا كان جديداً، قم بإضافته
+                cart.push({
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    quantity: quantity
+                });
+            }
+
+            // حفظ السلة المحدثة في الذاكرة المحلية
+            localStorage.setItem('activezoneCart', JSON.stringify(cart));
+            
+            alert(`تم إضافة ${productName} إلى السلة.`);
+            // يمكنك توجيه المستخدم إلى السلة أو إبقائه في الصفحة
+            // window.location.href = 'cart.html'; 
+        }
+    </script>
+</body>
+</html>
